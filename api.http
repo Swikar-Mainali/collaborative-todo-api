@@ -1,0 +1,40 @@
+
+### 1. Welcome / Check API
+GET http://localhost:3000/
+
+### 2. Create a Task
+POST http://localhost:3000/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Study Node.js",
+  "description": "Practice REST API development",
+  "isCompleted": false
+}
+
+###
+
+### 3. Get All Tasks
+GET http://localhost:3000/api/tasks
+
+###
+
+### 4. Get One Task
+GET http://localhost:3000/api/tasks/PASTE_TASK_ID
+
+###
+
+### 5. Update a Task
+PUT http://localhost:3000/api/tasks/PASTE_TASK_ID
+Content-Type: application/json
+
+{
+  "title": "Updated Node.js Assignment",
+  "description": "REST API update tested",
+  "isCompleted": true
+}
+
+###
+
+### 6. Delete a Task
+DELETE http://localhost:3000/api/tasks/PASTE_TASK_ID

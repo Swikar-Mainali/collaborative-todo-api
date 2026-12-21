@@ -1,244 +1,211 @@
-\# Collaborative To-Do List Application with JWT Authentication
+# Collaborative To-Do List Application
 
+## 1. Project Overview
 
+The Collaborative To-Do List Application is a full-stack web application developed to help users organize, manage, and track their daily tasks. The application combines a RESTful API backend with a React frontend and provides secure authentication using JSON Web Tokens (JWT).
 
-\## 1. Project Overview
+Users can register, log in, create tasks, view their tasks, update task information, mark tasks as completed, and delete tasks.
 
+## 2. Project Objectives
 
+- Develop a RESTful API using Node.js and Express.js.
+- Implement secure user authentication using JWT.
+- Store user and task information in MongoDB.
+- Build an interactive frontend using React.
+- Implement complete task management functionality.
+- Protect private routes using authentication middleware.
+- Maintain source code using Git and GitHub.
 
-The Collaborative To-Do List Application is a full-stack web application designed to help users manage daily tasks efficiently. It provides secure user registration and login using JSON Web Tokens (JWT), along with task creation, viewing, updating, completion, and deletion.
+## 3. Main Features
 
+### Authentication
+- User registration.
+- User login.
+- Password hashing.
+- JWT-based authentication.
+- Protected dashboard access.
 
+### Task Management
+- Create new tasks.
+- View available tasks.
+- Update task details.
+- Mark tasks as completed or pending.
+- Delete tasks.
+- Add task descriptions and due dates.
 
-\## 2. Features
+## 4. Technologies Used
 
+| Technology | Purpose |
+|---|---|
+| React | Frontend development |
+| Vite | Frontend development server |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | Database |
+| Mongoose | Database object modeling |
+| JWT | User authentication |
+| Axios | HTTP requests |
+| CSS | User interface styling |
+| Postman | API testing |
+| Git | Version control |
+| GitHub | Source code hosting |
 
-
-\- User registration and login.
-
-\- JWT-based authentication.
-
-\- Protected dashboard for authenticated users.
-
-\- Create, view, edit, and delete tasks.
-
-\- Mark tasks as completed or pending.
-
-\- Store task title, description, and due date.
-
-\- Display loading and error messages.
-
-\- MongoDB database integration.
-
-
-
-\## 3. Technologies Used
-
-
-
-\*\*Frontend:\*\* React, Vite, Axios, React Router, CSS.
-
-
-
-\*\*Backend:\*\* Node.js, Express.js, MongoDB, Mongoose, JSON Web Token (JWT), bcryptjs.
-
-
-
-\*\*Development Tools:\*\* Visual Studio Code, Postman, Git, and GitHub.
-
-
-
-\## 4. Project Structure
-
-
+## 5. Project Structure
 
 ```text
-
 collaborative-todo-api/
-
+│
 ├── backend/
-
 │   ├── src/
-
-│   │   ├── config/
-
 │   │   ├── controllers/
-
+│   │   │   ├── authController.js
+│   │   │   └── taskController.js
 │   │   ├── middleware/
-
+│   │   │   └── authMiddleware.js
 │   │   ├── models/
-
-│   │   └── routes/
-
+│   │   │   ├── Task.js
+│   │   │   └── User.js
+│   │   ├── routes/
+│   │   │   ├── authRoutes.js
+│   │   │   └── taskRoutes.js
+│   │   └── db.js
 │   ├── server.js
-
 │   ├── package.json
-
 │   └── .env.example
-
+│
 ├── frontend/
-
-│   ├── public/
-
 │   ├── src/
-
 │   │   ├── api/
-
+│   │   │   └── axios.js
 │   │   ├── components/
-
+│   │   │   └── ProtectedRoute.jsx
 │   │   ├── context/
-
-│   │   └── pages/
-
-│   └── package.json
-
+│   │   │   └── AuthContext.jsx
+│   │   ├── pages/
+│   │   │   ├── Dashboard.jsx
+│   │   │   ├── Login.jsx
+│   │   │   └── Register.jsx
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
+│   ├── package.json
+│   └── vite.config.js
+│
 ├── .gitignore
-
 └── README.md
-
 ```
 
+## 6. Backend Installation
 
-
-\## 5. Installation and Setup
-
-
-
-\### Prerequisites
-
-
-
-\- Node.js and npm
-
-\- MongoDB
-
-\- Visual Studio Code
-
-
-
-\### Backend Setup
-
-
-
-Open a terminal:
-
-
+Navigate to the backend directory:
 
 ```bash
-
 cd backend
-
 npm install
-
 ```
 
-
-
-Create a `.env` file inside the backend folder using `.env.example` as a reference. Configure your MongoDB connection and a private JWT secret.
-
-
+Create a `.env` file based on `.env.example` and configure the required environment variables, including the MongoDB connection string and JWT secret.
 
 Start the backend:
 
-
-
 ```bash
-
 npm run dev
-
 ```
 
+The backend is configured to use port 5000.
 
-
-The backend runs on `http://localhost:5000`.
-
-
-
-\### Frontend Setup
-
-
+## 7. Frontend Installation
 
 Open another terminal:
 
-
-
 ```bash
-
 cd frontend
-
 npm install
-
 npm run dev
-
 ```
 
+Open the local development URL displayed by Vite, usually:
 
+```text
+http://localhost:5173
+```
 
-Open the Vite development URL displayed in the terminal, usually `http://localhost:5173`.
+## 8. REST API Endpoints
 
+### Authentication
 
-
-\## 6. API Endpoints
-
-
-
-| Method | Endpoint | Purpose |
-
+| Method | Endpoint | Description |
 |---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate an existing user |
 
-| POST | `/api/auth/register` | Register a user |
+### Task Management
 
-| POST | `/api/auth/login` | Authenticate a user |
-
-| GET | `/api/tasks` | Retrieve tasks |
-
+| Method | Endpoint | Description |
+|---|---|---|
 | POST | `/api/tasks` | Create a task |
-
-| GET | `/api/tasks/:id` | Retrieve one task |
-
+| GET | `/api/tasks` | Retrieve tasks |
+| GET | `/api/tasks/:id` | Retrieve a specific task |
 | PUT/PATCH | `/api/tasks/:id` | Update a task |
-
 | DELETE | `/api/tasks/:id` | Delete a task |
 
+Protected task endpoints require a valid Bearer token.
 
+## 9. Database Design
 
-Task endpoints require a valid Bearer token.
+The application uses MongoDB with Mongoose schemas.
 
+### User Collection
 
+Stores user account information, including:
+- User name.
+- Email address.
+- Hashed password.
+- Creation and update timestamps.
 
-\## 7. Authentication
+### Task Collection
 
+Stores task information, including:
+- Task title.
+- Task description.
+- Completion status.
+- Due date.
+- Associated user.
+- Creation and update timestamps.
 
+## 10. Security Implementation
 
-The application uses JSON Web Tokens to authenticate users. After successful login or registration, the frontend stores the token in session storage and includes it in the Authorization header when making protected API requests.
+- Passwords are hashed before storage.
+- JWT tokens are used to authenticate protected requests.
+- Authentication middleware verifies access to protected endpoints.
+- Environment variables are used for sensitive configuration.
+- Real `.env` files and dependency folders are excluded from Git.
 
+## 11. Testing
 
+The backend REST API can be tested using Postman.
 
-\## 8. Database
+Important test cases include:
 
+1. Successful user registration.
+2. Successful login.
+3. Login with invalid credentials.
+4. Accessing protected endpoints without authentication.
+5. Creating a task.
+6. Retrieving tasks.
+7. Updating task information.
+8. Completing a task.
+9. Deleting a task.
 
+## 12. Version Control
 
-MongoDB stores user and task information. Mongoose is used to define schemas and interact with the database.
+Git is used for source code version control, while GitHub hosts the project repository.
 
+Repository:
 
+https://github.com/Swikar-Mainali/collaborative-todo-api
 
-\## 9. Security Notes
+## 13. Conclusion
 
-
-
-\- Passwords are hashed before storage.
-
-\- Protected API routes require authentication.
-
-\- Environment variables are excluded from Git.
-
-\- Never upload the real `.env` file or JWT secret to GitHub.
-
-
-
-\## 10. Conclusion
-
-
-
-This project demonstrates full-stack web development through React, Node.js, Express, and MongoDB. It integrates JWT authentication with task management functionality and demonstrates the use of Git and GitHub for source-code version control.
-
+The Collaborative To-Do List Application demonstrates the development of a full-stack web application using modern web technologies. It combines React, Node.js, Express.js, MongoDB, and JWT authentication to provide a structured task management solution. The project also demonstrates REST API development, database integration, authentication, testing, and version control.

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿node_modules/
 **/node_modules/
 .env
@@ -12,3 +13,7 @@ npm-debug.log*
 .DS_Store
 Thumbs.db
 .vscode/
+=======
+node_modules/
+.env
+>>>>>>> origin/main
